@@ -150,3 +150,24 @@ im.loess <- function(x, y, n = 1000, span = 0.75, seed = NULL,
 ############################################################################################
 
 im.loess(ndvi[[1]], ndvi[[2]])
+
+
+
+# Exercise: change the number of points to 100
+im.loess(ndvi[[1]], ndvi[[2]], n=100)
+im.loess(ndvi[[1]], ndvi[[2]], n=10)
+
+# use seed to eliminate random selection of points between samples
+im.loess(ndvi[[1]], ndvi[[2]], n=100, seed=2)
+
+# Regression line: y= a + bx approximating the points
+# OLD: ordinary least square
+im.loess(ndvi[[1]], ndvi[[2]], n=100, seed=2, reg_line=TRUE)
+
+# Are feb and may the same value?
+#one to one line: slope = 1, intercept = 0 y=a+bx=0+1x=x
+im.loess(ndvi[[1]], ndvi[[2]], n=100, seed=2, reg_line=TRUE, one_to_one_line=TRUE)
+# in most cases, may is higher than february 
+
+# Exercise: plot the AUG image on top of the FEB image and demonstrate the same:
+im.loess(ndvi[[1]], ndvi[[3]], n=100, seed=2, reg_line=TRUE, one_to_one_line=TRUE)
